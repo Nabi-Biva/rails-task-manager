@@ -1,0 +1,24 @@
+
+<div class="container d-flex justify-content-center align-items-center vh-100">
+  <div class="card w-50">
+    <div class="card-body p-4">
+      <h5 class="card-title pb-3"> Edit Task</h5>
+      <%= form_with model: @task do |f| %>
+        <%= f.label :title %>
+        <%= f.text_field :title, class: "form-control mb-4" %>
+        <%= f.label :details %>
+        <%= f.text_area :details, class: "form-control mb-4" %>
+        <%= f.label :completed %>
+        <%= f.check_box :completed, class: "mt-4" %>
+
+        <div>
+          <%= f.submit "Update Task", class: "btn btn-secondary mt-4" %>
+        </div>
+      <% end %>
+      <br>
+      <%= link_to "↩ Back to Tasks", tasks_path, class: "text-decoration-none" %>
+    </div>
+  </div>
+</div>
+
+<%= render "form", task: @task %>
